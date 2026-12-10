@@ -6,19 +6,16 @@ class Solution {
             sum += stones[i];
         }
         int target = sum / 2;
-        int dp[][] = new int[stones.length+1][target+1];
-        for(int t=0; t<target+1; t++){
-            dp[stones.length][t] = 0;
-        }
+        int dp[] = new int[target+1];
         for(int ind=stones.length-1; ind>=0; ind--){
-            for(int t=0; t<target+1; t++){
-                int notTake = dp[ind+1][t];
+            for(int t=target; t>=0; t--){
+                int notTake = dp[t];
                 int take = 0;
                 if(stones[ind] <= t)
-                    take = stones[ind] + dp[ind+1][t - stones[ind]];
-                dp[ind][t] = Math.max(notTake, take);
+                    take = stones[ind] + dp[t - stones[ind]];
+                dp[t] = Math.max(notTake, take);
             }
         }
-        return sum - 2 * dp[0][target];
+        return sum - 2 * dp[target];
     }
 }
