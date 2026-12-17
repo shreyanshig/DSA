@@ -15,13 +15,16 @@ class Solution {
     }
     public int lengthOfLIS(int[] nums)
     {
-        int dp[][] = new int[nums.length][nums.length];
-        for(int i=0; i<nums.length; i++){
-            for(int j=0; j<nums.length; j++){
-                dp[i][j] = -1;
+        int dp[][] = new int[nums.length+1][nums.length+1];
+        for(int ind=nums.length-1; ind>=0; ind--){
+            for(int prev=ind-1; prev>=-1; prev--){
+                int notTake = dp[ind+1][prev+1];
+                int take = 0;
+                if(prev == -1 || nums[prev] < nums[ind])
+                    take = 1 + dp[ind+1][ind+1];
+                dp[ind][prev+1] = Math.max(notTake, take);
             }
         }
-        int a = dfs(nums, 0, nums.length, -1, dp);
-        return a;
+        return dp[0][0];
     }
 }
