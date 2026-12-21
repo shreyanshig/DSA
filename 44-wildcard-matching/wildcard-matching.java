@@ -1,3 +1,4 @@
+
 class Solution {
     public boolean isMatch(String s, String p)
     {
@@ -29,7 +30,6 @@ class Solution {
                 else
                     dp[i][j] = 0;
             }
-            System.out.println(dp[0][0]);
         }
         if(dp[0][0] == 1)
             return true;
