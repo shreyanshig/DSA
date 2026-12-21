@@ -1,46 +1,37 @@
 class Solution {
-    public int dfs(String s, String p, int i, int j, int n, int m, int dp[][])
-    {
-        if(i >= n || j >= m){
-            if(i >= n && j >= m)
-                return 1;
-            if(j < m){
-                for(int k=j; k<m; k++){
-                    if(p.charAt(k) != '*')
-                        return 0;
-                }
-                return 1;
-            }
-            return 0;
-        }
-        if(dp[i][j] != -1)
-            return dp[i][j];
-        if(s.charAt(i) == p.charAt(j) || p.charAt(j) == '?'){
-            dp[i][j] = dfs(s, p, i+1, j+1, n, m, dp);
-            return dp[i][j];
-        }
-        else if(p.charAt(j) == '*'){
-            int takeEmpty = dfs(s, p, i, j+1, n, m, dp);
-            int take = dfs(s, p, i+1, j, n, m, dp);
-            if(takeEmpty == 1 || take == 1)
-                dp[i][j] = 1;
-            else
-                dp[i][j] = 0;
-        }
-        else
-            dp[i][j] = 0;
-        return dp[i][j];
-    }
     public boolean isMatch(String s, String p)
     {
-        int dp[][] = new int[s.length()][p.length()];
-        for(int i=0; i<s.length(); i++){
-            for(int j=0; j<p.length(); j++){
-                dp[i][j] = -1;
-            }
+        int n = s.length();
+        int m = p.length();
+        int dp[][] = new int[s.length()+1][p.length()+1];
+        for(int i=0; i<n; i++){
+            dp[i][m] = 0;
         }
-        int a = dfs(s, p, 0, 0, s.length(), p.length(), dp);
-        if(a == 1)
+        dp[n][m] = 1;
+        for(int j=m-1; j>=0; j--){
+            if(p.charAt(j) == '*')
+                dp[n][j] = dp[n][j+1];
+            else
+                dp[n][j] = 0;
+        }
+        for(int i=n-1; i>=0; i--){ 
+            for(int j=m-1; j>=0; j--){
+                if(s.charAt(i) == p.charAt(j) || p.charAt(j) == '?')
+                    dp[i][j] = dp[i+1][j+1];
+                else if(p.charAt(j) == '*'){
+                    int takeEmpty = dp[i][j+1];
+                    int take = dp[i+1][j];
+                    if(takeEmpty == 1 || take == 1)
+                        dp[i][j] = 1;
+                    else
+                        dp[i][j] = 0;
+                }
+                else
+                    dp[i][j] = 0;
+            }
+            System.out.println(dp[0][0]);
+        }
+        if(dp[0][0] == 1)
             return true;
         return false;
     }
