@@ -1,18 +1,4 @@
 class Solution {
-    public int dfs(int i, int j, int arr[], int dp[][])
-    {
-        if(i > j)
-            return 0;
-        if(dp[i][j] != -1)
-            return dp[i][j];
-        int min = (int)1e9;
-        for(int ind=i; ind<j+1; ind++){
-            int a = (arr[j+1] - arr[i-1]) + dfs(i, ind-1, arr, dp) + dfs(ind+1, j, arr, dp);
-            min = Math.min(min, a);
-        }
-        dp[i][j] = min;
-        return min;
-    }
     public int minCost(int n, int[] cuts)
     {
         int arr[] = new int[cuts.length+2];
@@ -21,13 +7,19 @@ class Solution {
             arr[i] = cuts[i-1];
         }
         Arrays.sort(arr);
-        int dp[][] = new int[arr.length][arr.length];
-        for(int i=0; i<arr.length; i++){
-            for(int j=0; j<arr.length; j++){
-                dp[i][j] = -1;
+        int dp[][] = new int[arr.length+1][arr.length+1];
+        for(int i=arr.length-2; i>=1; i--){
+            for(int j=1; j<=arr.length-2; j++){
+                if(i > j)
+                    continue;
+                int min = (int)1e9;
+                for(int ind=i; ind<j+1; ind++){
+                    int a = (arr[j+1] - arr[i-1]) + dp[i][ind-1] + dp[ind+1][j];
+                    min = Math.min(min, a);
+                }
+                dp[i][j] = min;
             }
         }
-        int a = dfs(1, arr.length-2, arr, dp);
-        return a;
+        return dp[1][arr.length-2];
     }
 }
