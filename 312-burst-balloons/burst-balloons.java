@@ -1,18 +1,4 @@
 class Solution {
-    public int dfs(int i, int j, int arr[], int dp[][])
-    {
-        if(i > j)
-            return 0;
-        if(dp[i][j] != -1)
-            return dp[i][j];
-        int max = (int)-1e9;
-        for(int ind=i; ind<j+1; ind++){
-            int a = (arr[i-1] * arr[ind] * arr[j+1]) + dfs(i, ind-1, arr, dp) + dfs(ind+1, j, arr, dp);
-            max = Math.max(max, a);
-        }
-        dp[i][j] = max;
-        return max;
-    }
     public int maxCoins(int[] nums)
     {
         int arr[] = new int[nums.length+2];
